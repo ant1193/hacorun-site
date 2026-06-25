@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HACORUN | 白ナンバー・小さな運送会社のための車両労務管理アプリ（買い切り）</title>
+<meta name="description" content="出発・到着・休憩を押すだけで日報・労働時間・GPS走行ログが自動でまとまる車両労務管理アプリ。白ナンバーの監査対策や小さな運送会社に最適。走行中の通信ゼロ、データ端末内完結、1,980円買い切りの高い費用対効果。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1620;
+    --ink-soft:#46535F;
+    --paper:#F2F5F3;
+    --card:#FFFFFF;
+    --teal:#00B89C;
+    --teal-deep:#01806E;
+    --blue:#2D6CDF;
+    --sealed:#0A1A1C;
+    --sealed-soft:#7FAFA6;
+    --line:rgba(15,22,32,.12);
+    --line-strong:rgba(15,22,32,.22);
+    --amber:#E8A23B;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",system-ui,sans-serif;
+    font-weight:400;line-height:1.8;letter-spacing:.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.32;letter-spacing:.005em}
+  .mono{font-family:"Roboto Mono",monospace;font-feature-settings:"tnum"}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(242,245,243,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:18px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Zen Kaku Gothic New";font-weight:900;font-size:19px;letter-spacing:.04em}
+  .brand .box{width:22px;height:22px;border:2.5px solid var(--ink);border-radius:5px;position:relative}
+  .brand .box::after{content:"";position:absolute;inset:4px 4px auto 4px;height:2.5px;background:var(--teal);border-radius:2px;box-shadow:0 5px 0 var(--ink)}
+  .nav-links{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:500;color:var(--ink-soft)}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-family:"Zen Kaku Gothic New";border-radius:11px;padding:12px 20px;font-size:15px;cursor:pointer;border:2px solid transparent;transition:transform .12s ease, box-shadow .12s ease, background .12s ease}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(15,22,32,.22)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .nav .btn{padding:9px 16px;font-size:14px}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  /* hero */
+  .hero{padding:74px 0 30px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  .eyebrow{font-family:"Roboto Mono";font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-deep);font-weight:700;margin:0 0 18px}
+  .hero h1{font-size:clamp(34px,5.4vw,60px);font-weight:900;margin:0 0 22px;letter-spacing:.01em}
+  .hero h1 em{font-style:normal;color:var(--teal-deep)}
+  .hero p.lead{font-size:clamp(15.5px,1.7vw,18px);color:var(--ink-soft);margin:0 0 28px;max-width:30em}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .pricechip{display:inline-flex;align-items:baseline;gap:7px;margin-top:22px;padding:9px 15px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:13.5px;color:var(--ink-soft)}
+  .pricechip b{font-family:"Roboto Mono";font-weight:700;color:var(--ink);font-size:16px}
+
+  .device-stage{position:relative;display:flex;justify-content:center}
+  .boundary{position:relative;padding:30px;border:2px dashed var(--teal);border-radius:26px;background:radial-gradient(120% 120% at 50% 0%, rgba(0,184,156,.07), transparent 60%)}
+  .boundary-tag{position:absolute;top:-13px;left:24px;background:var(--paper);padding:0 10px;font-size:12px;font-weight:700;font-family:"Roboto Mono";letter-spacing:.04em;color:var(--teal-deep)}
+  .leak{position:absolute;right:-12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px}
+  .leak .x{width:26px;height:26px;border-radius:50%;background:#fff;border:1.5px solid var(--line-strong);display:grid;place-items:center;color:#C0392B;font-weight:700;font-size:15px}
+  .leak span{font-size:11.5px;color:var(--ink-soft);max-width:88px;line-height:1.4}
+  .phone{width:248px;aspect-ratio:9/18.5;background:#0C1318;border-radius:30px;padding:9px;box-shadow:0 26px 50px -18px rgba(15,22,32,.45);border:1px solid #222}
+  .screen{width:100%;height:100%;background:#0D0D14;border-radius:22px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .scr-top{display:flex;align-items:center;justify-content:space-between;padding:11px 13px 6px;font-size:9px;color:#8a8aa0;font-family:"Roboto Mono"}
+  .scr-top .live{color:var(--teal);border:1px solid rgba(0,184,156,.4);border-radius:8px;padding:1px 6px}
+  .map{flex:1;margin:4px 9px 9px;border-radius:12px;background:#161826;position:relative;overflow:hidden}
+  .map svg{position:absolute;inset:0;width:100%;height:100%}
+  .scr-stat{display:flex;gap:0;padding:0 11px 12px}
+  .scr-stat div{flex:1;text-align:center}
+  .scr-stat .k{font-size:7.5px;color:#5a5a7a}
+  .scr-stat .v{font-size:12px;font-weight:700;color:var(--teal);font-family:"Roboto Mono"}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:34px}.device-stage{order:-1}.leak{display:none}}
+
+  /* section frame */
+  section{padding:72px 0}
+  .sec-eyebrow{font-family:"Roboto Mono";font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-deep);font-weight:700;margin:0 0 14px}
+  .sec-h{font-size:clamp(25px,3.4vw,36px);font-weight:900;margin:0 0 16px}
+  .sec-sub{color:var(--ink-soft);max-width:42em;margin:0 0 6px;font-size:16px}
+
+  /* effect (3 value cards) */
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+  .vcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px}
+  .vcard .big{font-family:"Roboto Mono";font-weight:700;font-size:30px;color:var(--teal-deep);line-height:1.1;margin:0 0 10px}
+  .vcard h3{font-size:17px;margin:0 0 8px;font-weight:700}
+  .vcard p{margin:0;color:var(--ink-soft);font-size:14px}
+  .vcard .cap{font-size:11.5px;color:var(--ink-soft);margin-top:10px;font-family:"Roboto Mono"}
+  @media(max-width:760px){.three{grid-template-columns:1fr}}
+
+  /* sealed (why local) */
+  .sealed{background:var(--sealed);color:#EAF2F0}
+  .sealed .sec-eyebrow{color:var(--teal)}
+  .sealed .sec-sub{color:var(--sealed-soft)}
+  .sealed-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center;margin-top:8px}
+  .sealed h2{color:#fff}
+  .seal-points{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:2px}
+  .seal-points li{display:flex;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}
+  .seal-points li:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+  .seal-points .ix{font-family:"Roboto Mono";font-size:13px;color:var(--teal);font-weight:700;padding-top:3px;min-width:26px}
+  .seal-points b{display:block;color:#fff;font-family:"Zen Kaku Gothic New";font-weight:700;font-size:16.5px;margin-bottom:2px}
+  .seal-points span{color:var(--sealed-soft);font-size:14px;line-height:1.7}
+  .seal-diagram{position:relative;background:linear-gradient(180deg,#0E2225,#0A1719);border:2px dashed rgba(0,184,156,.55);border-radius:22px;padding:34px 26px;text-align:center}
+  .seal-diagram .lbl{font-family:"Roboto Mono";font-size:12px;color:var(--teal);letter-spacing:.06em;margin-bottom:18px}
+  .seal-diagram .core{display:inline-grid;gap:10px;justify-items:center;background:rgba(0,184,156,.08);border:1px solid rgba(0,184,156,.3);border-radius:16px;padding:22px 30px}
+  .seal-diagram .core .dot{font-size:30px}
+  .seal-diagram .core b{color:#fff;font-size:15px}
+  .seal-diagram .core span{color:var(--sealed-soft);font-size:12.5px}
+  .seal-diagram .out{margin-top:20px;color:#C0635A;font-size:13px;font-family:"Roboto Mono"}
+  .seal-diagram .out s{opacity:.65}
+  @media(max-width:860px){.sealed-grid{grid-template-columns:1fr}}
+
+  /* features */
+  .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px;transition:transform .15s ease, box-shadow .15s ease}
+  .feat:hover{transform:translateY(-3px);box-shadow:0 16px 34px -22px rgba(15,22,32,.4)}
+  .feat .fi{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:16px;background:rgba(0,184,156,.12)}
+  .feat h3{font-size:18.5px;font-weight:700;margin:0 0 9px}
+  .feat p{margin:0;color:var(--ink-soft);font-size:14.5px}
+  .feat .note{display:inline-block;margin-top:12px;font-size:12px;color:var(--amber);font-family:"Roboto Mono";line-height:1.5}
+  @media(max-width:680px){.feat-grid{grid-template-columns:1fr}}
+
+  /* honest (light) */
+  .honest{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .honest .sec-sub strong{color:var(--ink);font-weight:700}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+  .ccard{border-radius:18px;padding:26px 26px 22px;border:1px solid var(--line);background:#FBFCFB}
+  .ccard.us{border-color:rgba(0,184,156,.55);box-shadow:0 14px 30px -24px rgba(0,184,156,.5)}
+  .ccard h3{font-size:17px;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+  .ccard.us h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--teal)}
+  .ccard.them h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--ink-soft);opacity:.5}
+  .ccard ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+  .ccard li{font-size:14.5px;color:var(--ink-soft);padding-left:22px;position:relative}
+  .ccard.us li::before{content:"✓";position:absolute;left:0;color:var(--teal-deep);font-weight:700}
+  .ccard.them li::before{content:"→";position:absolute;left:0;color:var(--ink-soft)}
+  .honest-close{margin-top:26px;font-size:15px;color:var(--ink);max-width:52em;line-height:1.9}
+  .honest-close strong{color:var(--teal-deep)}
+  @media(max-width:680px){.compare{grid-template-columns:1fr}}
+
+  /* output */
+  .output-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center;margin-top:10px}
+  .map-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 20px 40px -28px rgba(15,22,32,.4)}
+  .map-card .frame{border-radius:13px;overflow:hidden;background:#EAEDEA;aspect-ratio:4/3;position:relative}
+  .map-card .frame svg{position:absolute;inset:0;width:100%;height:100%}
+  .map-card .cap{display:flex;justify-content:space-between;align-items:center;padding:11px 6px 4px;font-size:12px;color:var(--ink-soft);font-family:"Roboto Mono"}
+  .out-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:16px}
+  .out-list li{display:flex;gap:13px;align-items:flex-start}
+  .out-list .tag{font-family:"Roboto Mono";font-weight:700;font-size:12px;color:#fff;background:var(--ink);border-radius:6px;padding:4px 8px;min-width:46px;text-align:center}
+  .out-list b{font-weight:700}
+  .out-list p{margin:2px 0 0;color:var(--ink-soft);font-size:14.5px}
+  @media(max-width:860px){.output-grid{grid-template-columns:1fr;gap:30px}}
+
+  /* price */
+  .price-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px 40px 36px;max-width:460px;width:100%;margin:30px auto 0;text-align:center;box-shadow:0 24px 50px -30px rgba(15,22,32,.45);position:relative;overflow:hidden}
+  .price-card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--teal),var(--blue))}
+  .price-card .amt{font-family:"Roboto Mono";font-weight:700;font-size:56px;color:var(--ink);line-height:1;margin:8px 0 2px}
+  .price-card .amt small{font-size:22px;color:var(--ink-soft)}
+  .price-card .once{font-weight:700;font-family:"Zen Kaku Gothic New";color:var(--teal-deep);margin-bottom:20px}
+  .price-card ul{list-style:none;margin:0 0 26px;padding:20px 0 0;border-top:1px solid var(--line);text-align:left;display:grid;gap:11px}
+  .price-card li{display:flex;gap:11px;font-size:14.5px;color:var(--ink-soft)}
+  .price-card li svg{flex:none;margin-top:3px}
+  .price-card .why{margin-top:16px;font-size:12.5px;color:var(--ink-soft)}
+
+  /* faq */
+  .faq{display:grid;gap:0;margin-top:26px;max-width:760px}
+  details{border-bottom:1px solid var(--line)}
+  details summary{cursor:pointer;list-style:none;padding:20px 4px;display:flex;justify-content:space-between;gap:16px;font-weight:700;font-family:"Zen Kaku Gothic New";font-size:16.5px}
+  details summary::-webkit-details-marker{display:none}
+  details summary .plus{flex:none;width:22px;height:22px;position:relative;transition:transform .2s ease}
+  details summary .plus::before,details summary .plus::after{content:"";position:absolute;background:var(--teal-deep);border-radius:2px}
+  details summary .plus::before{inset:10px 2px auto 2px;height:2.5px}
+  details summary .plus::after{inset:2px 10px 2px auto;width:2.5px}
+  details[open] summary .plus{transform:rotate(45deg)}
+  details .a{padding:0 4px 22px;color:var(--ink-soft);font-size:14.5px;max-width:60em}
+
+  /* policy */
+  .policy{background:#fff;border-top:1px solid var(--line)}
+  .policy .sec-h{font-size:24px}
+  .policy-body{max-width:760px;color:var(--ink-soft);font-size:14.5px}
+  .policy-body h3{font-size:16px;color:var(--ink);margin:24px 0 6px}
+  .placeholder{background:rgba(232,162,59,.12);border:1px dashed var(--amber);color:#9a6916;border-radius:6px;padding:1px 7px;font-size:12.5px;font-family:"Roboto Mono"}
+
+  /* footer */
+  footer{background:var(--sealed);color:#9FB8B3;padding:54px 0 40px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:flex-start}
+  footer .brand{color:#fff}
+  footer .brand .box{border-color:#fff}
+  footer .brand .box::after{box-shadow:0 5px 0 #fff}
+  .foot-links{display:flex;flex-wrap:wrap;gap:22px;font-size:14px}
+  .foot-links a:hover{color:#fff}
+  .foot-meta{width:100%;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .route-line{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="HACORUN ホーム"><span class="box" aria-hidden="true"></span>HACORUN</a>
+    <nav class="nav-links" aria-label="メイン">
+      <a href="#effect">効果</a>
+      <a href="#why">なぜローカル</a>
+      <a href="#features">できること</a>
+      <a href="#honest">正直に</a>
+      <a href="#price">価格</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <a class="btn btn-primary" href="#price">入手する</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">白ナンバー・小規模運送会社のための車両労務管理アプリ</p>
+      <h1>日報も走行記録も、<br><em>この箱の中</em>だけで。<br>「クラウド送信なし・月額なし」の完全ローカル車両管理アプリ</h1>
+        <p class="lead">出発・到着・休憩を押すだけで、日報も労働時間も走行ログも自動でまとまる。しかも全部、端末の中だけ。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#price">Google Play で入手</a>
+          <a class="btn btn-ghost" href="#features">できることを見る</a>
+        </div>
+        <div class="pricechip"><b class="mono">¥1,980</b> 買い切り・月額なし・台数の縛りなし</div>
+      </div>
+
+      <div class="device-stage">
+        <div class="boundary">
+          <span class="boundary-tag">データはこの中だけ</span>
+          <div class="leak" aria-hidden="true"><div class="x">✕</div><span>外に送信されません</span></div>
+          <div class="phone" role="img" aria-label="HACORUNアプリの走行中画面。連続運転タイマーと到着ボタン、GPS取得状況を表示。">
+            <div class="screen">
+              <img src="images/screen-drive.png" alt="HACORUN 走行中の画面。連続運転03:44、GPS取得中、到着ボタン。" style="width:100%;height:100%;object-fit:cover;display:block">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- EFFECT -->
+<section id="effect">
+  <div class="wrap">
+    <p class="sec-eyebrow">導入の効果</p>
+    <h2 class="sec-h">「走らせっぱなし」にしない、確実な労務管理。</h2>
+    <p class="sec-sub">大がかりなシステムは不要。出発・到着・休憩を押すだけで、労務リスクと事務負担を同時に減らします。</p>
+
+    <div class="three" style="margin-top: 48px;">
+      <div class="vcard reveal">
+        <p class="big mono">労務監査・調査対策</p>
+        <h3>実態把握で慌てない</h3>
+        <p>誰が、いつ、どこを走っていたかを端末が正確に記録。白ナンバー企業の労務管理や、万が一の監査・調査時にも、客観的なデータとして提示できます。</p>
+      </div>
+      <div class="vcard reveal">
+        <p class="big mono">改善基準告示</p>
+        <h3>違反リスクをその場で防ぐ</h3>
+        <p>拘束13h・連続運転4h・有効休憩30分を走行中に○×表示。4時間が近づくと画面で警告。小さな運送会社が最も気を配る「うっかり超過」を防ぎます。</p>
+        <p class="cap">※単日項目のチェック機能</p>
+      </div>
+      <div class="vcard reveal">
+        <p class="big mono">事務負担 → ほぼ0</p>
+        <h3>手書き・転記の手間を無くす</h3>
+        <p>帰社後の日報記入や時間計算が、タップ＋自動集計でゼロに。読みにくい手書き文字の解読や、再計算の手間から総務・管理者を解放します。</p>
+        <p class="cap">CSV / GPX で出力</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- WHY LOCAL -->
+  <section class="sealed" id="why">
+    <div class="wrap">
+      <div class="sealed-grid">
+        <div>
+          <p class="sec-eyebrow">なぜローカルなのか</p>
+          <h2 class="sec-h">走らせても、<br>データは会社の外に出ない。</h2>
+          <p class="sec-sub">多くの動態管理は、走行データを常にクラウドへ送り続けます。HACORUNは逆の発想。記録はすべて端末の中。だから——</p>
+          <ul class="seal-points">
+            <li><span class="ix mono">01</span><div><b>走らせても通信費ゼロ</b><span>GPSの測位は通信を使いません。何時間走っても通信料は増えない。通信が発生するのは、日報をメールで送るときだけ。</span></div></li>
+            <li><span class="ix mono">02</span><div><b>情報が漏れる経路が少ない</b><span>常時クラウドに送らない＝外に出る面が小さい。取引先の住所も走行ルートも、端末の中にとどまります。</span></div></li>
+            <li><span class="ix mono">03</span><div><b>解約してもデータは手元</b><span>サーバー契約に縛られません。アプリを使うのをやめても、記録した日報は端末に残ります。</span></div></li>
+            <li><span class="ix mono">04</span><div><b>だから¥1,980で出せる</b><span>サーバー費がかからない設計だから、月額ではなく買い切りで提供できます。</span></div></li>
+          </ul>
+        </div>
+        <div class="seal-diagram" aria-hidden="true">
+          <div class="lbl">端末の中</div>
+          <div class="core"><div class="dot">📦</div><b>日報・GPS・労働時間</b><span>すべてここで完結</span></div>
+          <div class="out">クラウドへ送信 <s>──────▶</s> ✕</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <p class="sec-eyebrow">できること</p>
+      <h2 class="sec-h">押すだけで、日報が一日分まとまる。</h2>
+      <p class="sec-sub">運転手は「出発・到着・休憩」を押すだけ。あとはアプリが日報・労働時間・走行ログを組み立てます。</p>
+      <div class="feat-grid">
+        <div class="feat reveal">
+          <div class="fi" aria-hidden="true">📝</div>
+          <h3>日報が自動でできる</h3>
+          <p>出発・到着・休憩をボタンで記録するだけ。一日の終わりに、CSVの業務日報がまとまります。Excelでそのまま開けます。</p>
+        </div>
+        <div class="feat reveal">
+          <div class="fi" aria-hidden="true">⏱️</div>
+          <h3>その場で法令チェック</h3>
+          <p>拘束13時間・連続運転4時間・有効休憩30分を、走行中にその場で○×表示。4時間が近づくと画面で知らせます。</p>
+          <span class="note">※改善基準告示の「単日」項目のみ</span>
+        </div>
+        <div class="feat reveal">
+          <div class="fi" aria-hidden="true">🔁</div>
+          <h3>立ち寄り先をおぼえる</h3>
+          <p>到着先を記録すると、次からは「近くの配送先」「最近の配送先」として候補に出て、タップで再利用。入力の手間が減り、先の名前がそろっていきます。</p>
+          <span class="note">運転手交代でルートを引き継ぐ「引き継ぎ」は今後（v2）対応予定</span>
+        </div>
+        <div class="feat reveal">
+          <div class="fi" aria-hidden="true">🗺️</div>
+          <h3>GPS走行ログ</h3>
+          <p>走った道をGPXで出力。Googleマイマップで開けば、実際のルートと立ち寄り先が地図に出ます。地図はアプリに内蔵せず軽量。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL SCREENS -->
+  <section id="screens" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <p class="sec-eyebrow">実際の画面</p>
+      <h2 class="sec-h">運転手が見るのは、この画面だけ。</h2>
+      <p class="sec-sub">地図やメニューを操作する必要はありません。今すべきこと（出発・到着・休憩）が大きく表示され、連続運転4時間が近づくと自分から警告します。</p>
+      <div class="shots">
+        <figure class="shot reveal">
+          <div class="shot-frame"><img src="images/screen-drive.png" alt="走行中の画面。連続運転03:44、GPS取得中、到着ボタンが点灯。"></div>
+          <figcaption><b>走行中</b>GPSで走行軌跡を記録しながら、連続運転時間を計測。着いたら「到着」を押すだけ。</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <div class="shot-frame"><img src="images/screen-warning.png" alt="連続運転4時間が近づき「あと15分 − 休憩してください」と警告している画面。"></div>
+          <figcaption><b>その場で警告</b>連続運転4時間が近づくと「あと15分 − 休憩してください」と画面で知らせ、うっかり超過を防ぎます。</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <div class="shot-frame"><img src="images/screen-break.png" alt="休憩中の画面。有効な休憩になるまでの残り時間を表示。"></div>
+          <figcaption><b>休憩の管理</b>休憩を記録すると、有効な休憩（30分）になるまでの残り時間を表示。短すぎる休憩も取りこぼしません。</figcaption>
+        </figure>
+      </div>
+    </div>
+    <style>
+      .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+      .shot{margin:0}
+      .shot-frame{background:#0C1318;border-radius:24px;padding:8px;border:1px solid #222;box-shadow:0 18px 40px -24px rgba(15,22,32,.5);max-width:248px;margin:0 auto}
+      .shot-frame img{display:block;width:100%;border-radius:18px}
+      .shot figcaption{margin:16px auto 0;font-size:14px;color:var(--ink-soft);line-height:1.7;max-width:248px}
+      .shot figcaption b{display:block;color:var(--ink);font-family:"Zen Kaku Gothic New";font-weight:700;font-size:15.5px;margin-bottom:4px}
+      @media(max-width:760px){.shots{grid-template-columns:1fr;gap:32px}}
+    </style>
+  </section>
+
+  <!-- HONEST -->
+  <section class="honest" id="honest">
+    <div class="wrap">
+      <p class="sec-eyebrow">正直に言うと</p>
+      <h2 class="sec-h">精度より、手軽さと労務記録。</h2>
+      <p class="sec-sub">HACORUNは端末標準の<strong>無料のGPS</strong>を使います。だから位置の精度は専用機ほど高くなく、数十メートルずれることもあります。それでも、「いつ・どこを走り・どこに立ち寄ったか」「拘束・連続運転・休憩はどうだったか」を押さえるには十分です。</p>
+      <div class="compare">
+        <div class="ccard us">
+          <h3>HACORUNが向いている</h3>
+          <ul>
+            <li>まず手軽に始めたい</li>
+            <li>ドライバーの状況と労務まわりを記録したい</li>
+            <li>毎月の固定費をかけたくない</li>
+            <li>買い切りで、データを手元に置きたい</li>
+          </ul>
+        </div>
+        <div class="ccard them">
+          <h3>月額SaaSが向いている</h3>
+          <ul>
+            <li>メートル単位の正確な位置が必要</li>
+            <li>リアルタイムの配車・動態管理をしたい</li>
+            <li>専用GPS機器の導入前提でも構わない</li>
+            <li>コストをかけてでも精度を最優先したい</li>
+          </ul>
+        </div>
+      </div>
+      <p class="honest-close">HACORUNが狙うのは、正確さよりも<strong>始めやすさ</strong>。月額もサーバーもなしで、今日から「ドライバーの状況」と「労務の判断材料」を記録できること。正確な動態管理が必要になったら、その時に専用SaaSへ——それで十分だと考えています。</p>
+    </div>
+  </section>
+
+  <!-- OUTPUT -->
+  <section id="output" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <p class="sec-eyebrow">出力</p>
+      <h2 class="sec-h">一日の終わりに、メールで送るだけ。</h2>
+      <div class="output-grid">
+        <div class="map-card reveal">
+          <div class="frame">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-label="走行ルートの地図イメージ">
+              <rect width="400" height="300" fill="#EAEDEA"/>
+              <g stroke="#D6DAD6" stroke-width="2"><path d="M0 70 H400 M0 150 H400 M0 230 H400 M90 0 V300 M200 0 V300 M310 0 V300"/></g>
+              <g stroke="#cfe8e3" stroke-width="8" opacity=".7"><path d="M90 0 V300 M0 150 H400"/></g>
+              <path d="M300 240 C250 220 215 205 220 165 C224 130 270 128 300 110 C330 92 320 60 280 58 C250 56 215 70 150 64 C120 61 100 70 95 50" fill="none" stroke="#2D6CDF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="300" cy="240" r="8" fill="#00B89C" stroke="#fff" stroke-width="2.5"/>
+              <g><circle cx="95" cy="50" r="12" fill="#00B89C" stroke="#fff" stroke-width="2.5"/><text x="95" y="55" text-anchor="middle" font-size="14" fill="#fff" font-family="monospace" font-weight="700">1</text></g>
+              <g><circle cx="280" cy="58" r="12" fill="#00B89C" stroke="#fff" stroke-width="2.5"/><text x="280" y="63" text-anchor="middle" font-size="14" fill="#fff" font-family="monospace" font-weight="700">2</text></g>
+              <g><circle cx="220" cy="165" r="12" fill="#00B89C" stroke="#fff" stroke-width="2.5"/><text x="220" y="170" text-anchor="middle" font-size="14" fill="#fff" font-family="monospace" font-weight="700">3</text></g>
+            </svg>
+          </div>
+          <div class="cap"><span>20260621_走行ログ.gpx</span><span>Googleマイマップで開く</span></div>
+        </div>
+        <div>
+          <p class="sec-sub">日報CSVと走行ログGPXを、その日のうちにメールで送れます。受け取った側は、表計算と地図でそのまま確認できます。</p>
+          <ul class="out-list">
+            <li><span class="tag">CSV</span><div><b>業務日報</b><p>勤務サマリー・改善基準告示の単日チェック・イベント記録を1ファイルに。Excelでそのまま開けます。</p></div></li>
+            <li><span class="tag">GPX</span><div><b>走行ログ</b><p>Googleマイマップで開くと、走ったルートと立ち寄り先（訪問順）が地図に表示されます。</p></div></li>
+            <li><span class="tag">📧</span><div><b>送信時だけ通信</b><p>通信が発生するのはこの送信のときだけ。走行中はオフラインで動きます。</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE -->
+  <section id="price">
+    <div class="wrap">
+      <p class="sec-eyebrow" style="text-align:center">価格</p>
+      <h2 class="sec-h" style="text-align:center">買い切り。月額も、台数の縛りもなし。</h2>
+      <div class="price-card">
+        <div class="amt mono"><small>¥</small>1,980</div>
+        <div class="once">買い切り（一度だけ）</div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9.5l3 3 7-7" fill="none" stroke="#00B89C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>月額・年額なし。追加課金なし</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9.5l3 3 7-7" fill="none" stroke="#00B89C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>台数・人数の縛りなし</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9.5l3 3 7-7" fill="none" stroke="#00B89C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>サーバー契約なし・解約でデータが消えない</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9.5l3 3 7-7" fill="none" stroke="#00B89C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Android対応（iOSは検討中）</li>
+        </ul>
+        <a class="btn btn-primary" href="#" style="width:100%">Google Play で入手 <span class="placeholder">準備中</span></a>
+        <p class="why">月額にしないのは、サーバーを持たない設計だから。維持費がかからないぶん、買い切りで出せます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <p class="sec-eyebrow">よくある質問</p>
+      <h2 class="sec-h">気になるところ、先に。</h2>
+      <div class="faq">
+        <details open><summary>通信はどれくらい使いますか？<span class="plus" aria-hidden="true"></span></summary><div class="a">走行中は通信を使いません。GPSの測位はオフラインで動きます。通信が発生するのは、日報や走行ログをメールで送るときだけ（1日あたり数百KB〜1MB程度）です。</div></details>
+        <details><summary>GPSの精度はどれくらいですか？<span class="plus" aria-hidden="true"></span></summary><div class="a">端末標準の無料GPSを使うため、専用機ほどの精度はなく、数十メートルずれることもあります。ドライバーの状況把握や、拘束・連続運転・休憩の記録には十分ですが、メートル単位の正確な位置やリアルタイム配車が必要な場合は、専用GPS機器を使う月額のSaaSが向いています。</div></details>
+        <details><summary>データはどこに保存されますか？<span class="plus" aria-hidden="true"></span></summary><div class="a">すべて端末の中だけです。クラウドや当方のサーバーには送信しません。走行ルートも立ち寄り先も、あなたの端末から外に出ません。</div></details>
+        <details><summary>法令は全部チェックできますか？<span class="plus" aria-hidden="true"></span></summary><div class="a">いいえ。チェックできるのは改善基準告示の「単日」項目（拘束時間13時間・連続運転4時間・有効休憩30分）のみです。運転時間の2日平均、月間・年間の累計、休息期間、アルコールチェック、労働基準法上の時間外労働は対象外で、アプリ内でも明示しています。最終的な労務判断は管理者・社会保険労務士にご確認ください。</div></details>
+        <details><summary>何台まで使えますか？<span class="plus" aria-hidden="true"></span></summary><div class="a">台数・人数の制限はありません。買い切りなので、追加課金もありません。</div></details>
+        <details><summary>対応端末は？<span class="plus" aria-hidden="true"></span></summary><div class="a">現在はAndroidに対応しています。iOS版は検討中です。</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- POLICY -->
+  <section class="policy" id="policy">
+    <div class="wrap">
+      <p class="sec-eyebrow">プライバシーポリシー</p>
+      <h2 class="sec-h">集めない、送らない。</h2>
+      <div class="policy-body">
+        <p>HACORUN（以下「本アプリ」）は、利用者のプライバシーを最優先に設計されています。本ポリシーは、本アプリが扱う情報の取り扱いを定めます。<span class="placeholder">※リリース前に内容の最終確認をしてください</span></p>
+        <h3>1. 収集する情報</h3>
+        <p>本アプリは、GPS位置情報・業務記録（出発・到着・休憩等）・入力されたメモを、利用者の端末内にのみ保存します。これらの情報を当方のサーバーや第三者へ送信・収集することはありません。</p>
+        <h3>2. 位置情報の利用</h3>
+        <p>位置情報は、走行ルートの記録と日報作成のためにのみ、端末内で利用します。外部へ送信しません。</p>
+        <h3>3. 情報の送信</h3>
+        <p>日報CSV・走行ログGPXは、利用者自身がメール送信を行ったときに限り、利用者が指定した宛先へ送信されます。送信先・タイミングは利用者が決定します。</p>
+        <h3>4. 第三者提供・広告</h3>
+        <p>本アプリは、利用者の情報を第三者に提供しません。広告配信・行動追跡（トラッキング）は行いません。</p>
+        <h3>5. お問い合わせ</h3>
+        <p>本ポリシーに関するお問い合わせは <span class="placeholder">contact@hacorun.com（要設定）</span> まで。</p>
+        <p style="margin-top:18px"><a href="privacy.html" style="color:var(--teal-deep);font-weight:700">プライバシーポリシー全文を読む →</a>　／　<a href="terms.html" style="color:var(--teal-deep);font-weight:700">利用規約 →</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="max-width:300px">
+        <a class="brand" href="#top"><span class="box" aria-hidden="true"></span>HACORUN</a>
+        <p style="font-size:13.5px;margin:14px 0 0;color:#9FB8B3">配送の日報・労働時間・GPS走行ログを、端末の中だけで完結する配送日報アプリ。</p>
+      </div>
+      <nav class="foot-links" aria-label="フッター">
+        <a href="#why">なぜローカル</a>
+        <a href="#features">できること</a>
+        <a href="#honest">正直に</a>
+        <a href="#price">価格</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="terms.html">利用規約</a>
+        <a href="#">お問い合わせ <span class="placeholder">要設定</span></a>
+      </nav>
+    </div>
+    <div class="foot-meta">
+      <span>運営者：<span class="placeholder">［屋号を入れる］</span></span>
+      <span>© 2026 HACORUN</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.18});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const rl = document.querySelector('.route-line');
+  if(rl && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const len = rl.getTotalLength();
+    rl.style.strokeDasharray = len; rl.style.strokeDashoffset = len;
+    requestAnimationFrame(()=>{ rl.style.transition='stroke-dashoffset 2.2s ease .3s'; rl.style.strokeDashoffset='0'; });
+  }
+</script>
+</body>
+</html>

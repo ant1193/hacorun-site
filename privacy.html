@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー | HACORUN</title>
+<meta name="description" content="HACORUNのプライバシーポリシー。位置情報・業務記録はすべて端末内に保存し、開発者サーバーや第三者へ送信・収集しません。">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1620;--ink-soft:#46535F;--paper:#F2F5F3;--card:#FFFFFF;
+    --teal:#00B89C;--teal-deep:#01806E;--blue:#2D6CDF;--sealed:#0A1A1C;
+    --sealed-soft:#7FAFA6;--line:rgba(15,22,32,.12);--line-strong:rgba(15,22,32,.22);
+    --amber:#E8A23B;--maxw:820px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",system-ui,sans-serif;font-weight:400;line-height:1.9;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.4;letter-spacing:.005em}
+  .mono{font-family:"Roboto Mono",monospace;font-feature-settings:"tnum"}
+  a{color:var(--teal-deep);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(242,245,243,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:18px;height:64px;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-family:"Zen Kaku Gothic New";font-weight:900;font-size:19px;letter-spacing:.04em}
+  .brand .box{width:22px;height:22px;border:2.5px solid var(--ink);border-radius:5px;position:relative}
+  .brand .box::after{content:"";position:absolute;inset:4px 4px auto 4px;height:2.5px;background:var(--teal);border-radius:2px;box-shadow:0 5px 0 var(--ink)}
+  .nav-back{margin-left:auto;font-size:14px;font-weight:500;color:var(--ink-soft)}
+  .nav-back:hover{color:var(--ink);text-decoration:none}
+
+  .doc{padding:56px 0 24px}
+  .doc-eyebrow{font-family:"Roboto Mono";font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-deep);font-weight:700;margin:0 0 12px}
+  .doc h1{font-size:clamp(26px,4vw,38px);font-weight:900;margin:0 0 16px}
+  .doc-meta{font-size:13px;color:var(--ink-soft);font-family:"Roboto Mono";margin:0 0 6px}
+  .lead{font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:20px 22px;margin:26px 0 10px}
+
+  .body{padding-bottom:40px}
+  .body h2{font-size:20px;margin:42px 0 10px;padding-top:8px}
+  .body h2 .num{font-family:"Roboto Mono";color:var(--teal-deep);font-size:16px;margin-right:10px}
+  .body h3{font-size:15.5px;margin:22px 0 4px;color:var(--ink)}
+  .body p{margin:8px 0;color:var(--ink-soft);font-size:15px}
+  .body ul{margin:8px 0;padding-left:0;list-style:none;display:grid;gap:9px}
+  .body li{position:relative;padding-left:22px;color:var(--ink-soft);font-size:15px}
+  .body li::before{content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;border-radius:2px;background:var(--teal)}
+  .body strong{color:var(--ink);font-weight:700}
+
+  .ptable{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  .ptable th,.ptable td{text-align:left;padding:11px 12px;border:1px solid var(--line);vertical-align:top}
+  .ptable th{background:#EAF0EE;font-family:"Zen Kaku Gothic New";font-weight:700;color:var(--ink);white-space:nowrap}
+  .ptable td{color:var(--ink-soft)}
+  .ptable code{font-family:"Roboto Mono";font-size:12.5px;color:var(--teal-deep);background:rgba(0,184,156,.08);padding:1px 5px;border-radius:4px}
+
+  .note{background:rgba(0,184,156,.07);border:1px solid rgba(0,184,156,.3);border-radius:12px;padding:16px 18px;margin:18px 0;font-size:14px;color:var(--ink-soft)}
+  .note b{color:var(--teal-deep)}
+  .placeholder{background:rgba(232,162,59,.14);border:1px dashed var(--amber);color:#9a6916;border-radius:6px;padding:1px 7px;font-size:13px;font-family:"Roboto Mono"}
+
+  footer{background:var(--sealed);color:#9FB8B3;padding:46px 0 38px;margin-top:30px}
+  .foot-in{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  footer .brand{color:#fff}
+  footer .brand .box{border-color:#fff}
+  footer .brand .box::after{box-shadow:0 5px 0 #fff}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;font-size:14px;margin-top:18px}
+  .foot-links a{color:#9FB8B3}
+  .foot-links a:hover{color:#fff;text-decoration:none}
+  .foot-meta{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html" aria-label="HACORUN ホーム"><span class="box" aria-hidden="true"></span>HACORUN</a>
+    <a class="nav-back" href="index.html">← トップへ戻る</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap doc">
+    <p class="doc-eyebrow">Privacy Policy</p>
+    <h1>プライバシーポリシー</h1>
+    <p class="doc-meta">最終更新日：<span class="placeholder">2026年〇月〇日（公開日を記入）</span></p>
+    <p class="doc-meta">制定日：<span class="placeholder">2026年〇月〇日</span></p>
+
+    <div class="lead">
+      HACORUN（以下「本アプリ」）は、<strong>「集めない・送らない」</strong>を設計の原則としています。
+      本アプリが取得する位置情報・業務記録は、すべて利用者の端末の中だけに保存され、開発者のサーバーや第三者へ送信・収集されることはありません。
+    </div>
+  </div>
+
+  <div class="wrap body">
+
+    <h2><span class="num">1</span>本ポリシーについて</h2>
+    <p>本ポリシーは、<span class="placeholder">［事業者名／屋号を記入］</span>（以下「当方」）が提供するAndroidアプリ「HACORUN」における、利用者情報の取り扱いについて定めるものです。利用者は、本アプリを利用することで、本ポリシーの内容に同意したものとみなされます。</p>
+
+    <h2><span class="num">2</span>取得する情報と利用目的</h2>
+    <p>本アプリは、配送業務の日報・労働時間・走行軌跡を記録するために、以下の情報を<strong>端末内でのみ</strong>取り扱います。これらを当方が取得・収集することはありません。</p>
+    <table class="ptable">
+      <thead><tr><th>情報の種類</th><th>利用目的</th><th>保存先</th></tr></thead>
+      <tbody>
+        <tr><td>位置情報（GPS）</td><td>走行軌跡の記録、走行距離・経由地の算出、GPX出力</td><td>端末内のみ</td></tr>
+        <tr><td>業務記録<br>（出発・到着・休憩などの操作、日時）</td><td>日報の作成、拘束時間・連続運転・休憩の目安判定</td><td>端末内のみ</td></tr>
+        <tr><td>利用者が入力したメモ・配送先ラベル</td><td>日報・走行ログへの付記、配送先候補の表示</td><td>端末内のみ</td></tr>
+      </tbody>
+    </table>
+    <p>本アプリは、氏名・電話番号・メールアドレス・端末識別子・広告IDなどの個人を特定する情報を、自動的に取得することはありません。</p>
+
+    <h2><span class="num">3</span>端末の権限（パーミッション）について</h2>
+    <p>本アプリは、機能の提供に必要な範囲でのみ、端末の権限を使用します。</p>
+    <table class="ptable">
+      <thead><tr><th>権限</th><th>使用する理由</th></tr></thead>
+      <tbody>
+        <tr><td>位置情報（正確／おおよそ）<br><code>ACCESS_FINE_LOCATION</code><br><code>ACCESS_COARSE_LOCATION</code></td><td>走行中の位置を記録し、走行軌跡・走行距離・経由地を作成するため。</td></tr>
+        <tr><td>フォアグラウンドサービス（位置情報）<br><code>FOREGROUND_SERVICE</code><br><code>FOREGROUND_SERVICE_LOCATION</code></td><td>運行記録中に画面を消したり他のアプリを開いたりしても、GPS記録が途切れないよう、記録中だけ継続動作するため。<strong>常時バックグラウンドでの位置情報取得（<code>ACCESS_BACKGROUND_LOCATION</code>）は使用しません。</strong>記録を停止すると位置情報の取得も停止します。</td></tr>
+        <tr><td>通知<br><code>POST_NOTIFICATIONS</code></td><td>記録中であることを示す常駐通知の表示、および連続運転4時間が近づいた際の警告のため。</td></tr>
+        <tr><td>ネットワーク通信<br><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code></td><td>利用者が日報CSV・走行ログGPXをメールで送信する操作を行ったときにのみ使用します。<strong>GPS測位そのものに通信は使いません。</strong></td></tr>
+        <tr><td>バイブレーション<br><code>VIBRATE</code></td><td>連続運転時間の警告などを振動で知らせるため。</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="num">4</span>情報の保存場所・保存期間</h2>
+    <ul>
+      <li>取得した情報は、すべて<strong>利用者の端末内のデータベース（ローカルストレージ）</strong>に保存されます。当方のサーバーや外部のクラウドには保存しません。</li>
+      <li>保存された情報は、利用者がアプリ内で削除する操作を行うか、本アプリをアンインストールすることで削除されます。</li>
+      <li>労務記録としての保管期間（例：3年など）は、利用者ご自身の責任で管理してください。</li>
+    </ul>
+
+    <h2><span class="num">5</span>情報の送信（利用者の操作による場合のみ）</h2>
+    <p>本アプリが情報を端末の外へ送信するのは、<strong>利用者自身がメール送信を選択したときに限られます</strong>。</p>
+    <ul>
+      <li>送信されるのは、日報CSV・走行ログGPXなど、利用者が送信を選んだファイルです。</li>
+      <li>送信先（宛先）・送信のタイミングは、すべて利用者が決定します。</li>
+      <li>送信には端末にインストールされたメールアプリが使用されます。当方がその内容を受信・保管することはありません。</li>
+    </ul>
+
+    <h2><span class="num">6</span>第三者提供・広告・トラッキング</h2>
+    <ul>
+      <li>本アプリは、利用者の情報を第三者へ提供・販売しません。</li>
+      <li>本アプリは、<strong>広告を配信しません</strong>。広告SDKを組み込んでいません。</li>
+      <li>本アプリは、利用者の行動を追跡（トラッキング）するための解析ツール・トラッキングIDを使用しません。</li>
+    </ul>
+
+    <h2><span class="num">7</span>お子様のプライバシー</h2>
+    <p>本アプリは事業者向けの業務用アプリであり、13歳未満の子どもの利用を想定していません。当方が13歳未満の子どもから意図的に情報を取得することはありません。</p>
+
+    <h2><span class="num">8</span>本ポリシーの変更</h2>
+    <p>当方は、必要に応じて本ポリシーを変更することがあります。重要な変更を行う場合は、本ページまたはアプリ内でお知らせします。変更後に本アプリを利用された場合、変更後のポリシーに同意したものとみなされます。</p>
+
+    <h2><span class="num">9</span>お問い合わせ窓口</h2>
+    <p>本ポリシーおよび本アプリに関するお問い合わせは、以下までご連絡ください。</p>
+    <ul>
+      <li>事業者名：<span class="placeholder">［事業者名／屋号を記入］</span></li>
+      <li>連絡先：<span class="placeholder">contact@hacorun.com（要設定）</span></li>
+    </ul>
+
+    <div class="note">
+      <p style="margin:0"><b>本アプリの設計方針：</b>HACORUNは、走行データを常時クラウドへ送り続ける一般的な動態管理サービスとは異なり、記録をすべて端末の中で完結させる「完全ローカル設計」を採用しています。これは利用者と取引先のプライバシーを守るための、意図的な設計判断です。</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <a class="brand" href="index.html"><span class="box" aria-hidden="true"></span>HACORUN</a>
+    <nav class="foot-links" aria-label="フッター">
+      <a href="index.html">トップ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="terms.html">利用規約</a>
+    </nav>
+    <div class="foot-meta">
+      <span>運営者：<span class="placeholder">［屋号を入れる］</span></span>
+      <span>© 2026 HACORUN</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
